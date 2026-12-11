@@ -1,0 +1,15 @@
+# secrets
+.env
+# virtual environment
+.venv/
+venv/
+# generated files
+*.db
+*.db-journal
+data/raw/
+data/clean/
+logs/*.log
+__pycache__/
+.pytest_cache/
+.DS_Store
+.vscode/
