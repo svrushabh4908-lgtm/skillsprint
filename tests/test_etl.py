@@ -90,3 +90,17 @@ def test_load_twice_creates_no_duplicates(conn, raw_dir):
                          save_clean=False)["counts"]
     assert first == second
     assert first["student"] == 1 and first["assessment"] == 2
+
+
+def test_bad_api_response_uses_fallback(monkeypatch):
+    """An error JSON from the API must not crash the pipeline."""
+    class FakeResponse:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"status": 400, "message": "Bad Request"}
+
+    monkeypatch.setattr(etl.requests, "get", lambda *a, **k: FakeResponse())
+    data = etl.extract_countries(use_api=True)
+    assert isinstance(data, list) and data[0]["cca2"] == "IN"

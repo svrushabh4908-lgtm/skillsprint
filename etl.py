@@ -88,6 +88,11 @@ def extract_countries(use_api: bool = True) -> list[dict]:
                                 timeout=config.API_TIMEOUT)
             resp.raise_for_status()
             data = resp.json()
+            # The API must return a list of country objects. Anything else
+            # (e.g. an error message like {"message": ...}) is rejected.
+            if not isinstance(data, list) or not all(
+                    isinstance(c, dict) and c.get("cca2") for c in data):
+                raise ValueError(f"unexpected API response: {str(data)[:120]}")
             logger.info("Extracted %d countries from REST Countries API",
                         len(data))
             return data

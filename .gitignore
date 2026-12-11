@@ -2,6 +2,7 @@
 .env
 # virtual environment
 .venv/
+.venvv/
 venv/
 # generated files
 *.db

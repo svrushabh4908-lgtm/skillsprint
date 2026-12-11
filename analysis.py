@@ -137,6 +137,7 @@ def index_demo(conn: sqlite3.Connection) -> str:
 
 
 def save_chart(df: pd.DataFrame, path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
     top = df[df["learners_assessed"] >= 20].head(10).iloc[::-1]
     fig, ax = plt.subplots(figsize=(7, 3.6))
     ax.barh(top["instructor_name"], top["avg_improvement"], color="#2a6fb0")
