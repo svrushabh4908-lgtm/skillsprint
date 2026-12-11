@@ -1,0 +1,29 @@
+2026-12-11 19:28:45,370 INFO     db: Schema ready from schema.sql
+2026-12-11 19:28:45,370 INFO     etl: ETL started
+2026-12-11 19:28:45,645 WARNING  etl: API failed (HTTPSConnectionPool(host='restcountries.com', port=443): Max retries exceeded with url: /v3.1/all?fields=name,cca2,region,subregion (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))) - using fallback file
+2026-12-11 19:28:45,646 INFO     etl: Extracted 24 countries from fallback JSON
+2026-12-11 19:28:45,652 INFO     etl: Extracted instructors      40 rows
+2026-12-11 19:28:45,654 INFO     etl: Extracted courses         125 rows
+2026-12-11 19:28:45,679 INFO     etl: Extracted students       9150 rows
+2026-12-11 19:28:45,699 INFO     etl: Extracted enrollments   18492 rows
+2026-12-11 19:28:45,720 INFO     etl: Extracted assessments   30089 rows
+2026-12-11 19:28:46,109 INFO     etl: Cleaning: invalid_emails_dropped         30
+2026-12-11 19:28:46,109 INFO     etl: Cleaning: unknown_country_set_null       25
+2026-12-11 19:28:46,109 INFO     etl: Cleaning: duplicate_students_dropped     120
+2026-12-11 19:28:46,109 INFO     etl: Cleaning: course_titles_fixed            76
+2026-12-11 19:28:46,109 INFO     etl: Cleaning: duplicate_courses_dropped      5
+2026-12-11 19:28:46,109 INFO     etl: Cleaning: duplicate_enrollments_dropped  150
+2026-12-11 19:28:46,109 INFO     etl: Cleaning: scores_above_100_dropped       80
+2026-12-11 19:28:46,109 INFO     etl: Cleaning: scores_below_0_dropped         20
+2026-12-11 19:28:46,110 INFO     etl: Cleaning: scores_missing_dropped         40
+2026-12-11 19:28:46,110 INFO     etl: Cleaning: repeated_tests_dropped         60
+2026-12-11 19:28:46,880 INFO     etl: Load committed
+2026-12-11 19:28:46,881 INFO     etl: Table country         24 rows
+2026-12-11 19:28:46,882 INFO     etl: Table person        9040 rows
+2026-12-11 19:28:46,882 INFO     etl: Table student       9000 rows
+2026-12-11 19:28:46,882 INFO     etl: Table instructor      40 rows
+2026-12-11 19:28:46,882 INFO     etl: Table category         8 rows
+2026-12-11 19:28:46,882 INFO     etl: Table course         120 rows
+2026-12-11 19:28:46,882 INFO     etl: Table enrollment   18342 rows
+2026-12-11 19:28:46,882 INFO     etl: Table assessment   29889 rows
+2026-12-11 19:28:46,882 INFO     etl: ETL finished

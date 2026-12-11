@@ -1,0 +1,25 @@
+ETL re-run check (database already seeded once by seed.py)
+
+table         after seed     run 2     run 3
+country               24        24        24
+person             9,040     9,040     9,040
+student            9,000     9,000     9,000
+instructor            40        40        40
+category               8         8         8
+course               120       120       120
+enrollment        18,342    18,342    18,342
+assessment        29,889    29,889    29,889
+
+Result: NO DUPLICATES - counts identical
+
+Cleaning actions per run:
+  invalid_emails_dropped              30
+  unknown_country_set_null            25
+  duplicate_students_dropped         120
+  course_titles_fixed                 76
+  duplicate_courses_dropped            5
+  duplicate_enrollments_dropped      150
+  scores_above_100_dropped            80
+  scores_below_0_dropped              20
+  scores_missing_dropped              40
+  repeated_tests_dropped              60

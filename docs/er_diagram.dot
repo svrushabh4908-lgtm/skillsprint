@@ -1,0 +1,62 @@
+digraph ER {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.4, ranksep=0.45, bgcolor="white"];
+  node  [shape=plaintext, fontname="Helvetica", fontsize=10];
+  edge  [fontname="Helvetica", fontsize=9, color="#444444", arrowhead=crow, arrowtail=tee, dir=both];
+
+  country [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#d9e7f5"><b>country</b> (REST Countries)</td></tr>
+    <tr><td align="left">PK country_code</td></tr>
+    <tr><td align="left">country_name, region, subregion</td></tr></table>>];
+
+  person [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#fde2b8"><b>person</b> (super-type)</td></tr>
+    <tr><td align="left">PK person_id</td></tr>
+    <tr><td align="left">first_name, last_name</td></tr>
+    <tr><td align="left">email UNIQUE, phone, city</td></tr>
+    <tr><td align="left">FK country_code, created_at</td></tr></table>>];
+
+  student [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#d4edda"><b>student</b> (is-a person)</td></tr>
+    <tr><td align="left">PK/FK person_id</td></tr>
+    <tr><td align="left">signup_date, education_level CHECK</td></tr></table>>];
+
+  instructor [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#d4edda"><b>instructor</b> (is-a person)</td></tr>
+    <tr><td align="left">PK/FK person_id</td></tr>
+    <tr><td align="left">expertise, hire_date, rating CHECK 0-5</td></tr></table>>];
+
+  category [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#d9e7f5"><b>category</b></td></tr>
+    <tr><td align="left">PK category_id</td></tr>
+    <tr><td align="left">name UNIQUE</td></tr></table>>];
+
+  course [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#e8dcf5"><b>course</b></td></tr>
+    <tr><td align="left">PK course_id</td></tr>
+    <tr><td align="left">course_code UNIQUE, title</td></tr>
+    <tr><td align="left">FK category_id, FK instructor_id</td></tr>
+    <tr><td align="left">level CHECK, price_inr CHECK, duration_weeks</td></tr></table>>];
+
+  enrollment [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#e8dcf5"><b>enrollment</b></td></tr>
+    <tr><td align="left">PK enrollment_id</td></tr>
+    <tr><td align="left">FK student_id, FK course_id</td></tr>
+    <tr><td align="left">UNIQUE(student_id, course_id)</td></tr>
+    <tr><td align="left">enrolled_on, status CHECK, progress_pct CHECK</td></tr></table>>];
+
+  assessment [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#e8dcf5"><b>assessment</b></td></tr>
+    <tr><td align="left">PK assessment_id</td></tr>
+    <tr><td align="left">FK enrollment_id</td></tr>
+    <tr><td align="left">type CHECK(pre/post), score CHECK 0-100</td></tr>
+    <tr><td align="left">UNIQUE(enrollment_id, type)</td></tr></table>>];
+
+  country -> person [label="1 : N"];
+  person -> student [label="1 : 0..1", arrowhead=teeodot];
+  person -> instructor [label="1 : 0..1", arrowhead=teeodot];
+  instructor -> course [label="1 : N teaches"];
+  category -> course [label="1 : N"];
+  student -> enrollment [label="1 : N"];
+  course -> enrollment [label="1 : N"];
+  enrollment -> assessment [label="1 : 0..2"];
+}

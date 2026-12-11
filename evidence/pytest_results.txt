@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/skillsprint
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.15.1, platformdirs-4.13.5, Faker-40.69.0
+collecting ... collected 28 items
+
+tests/test_analysis.py::test_view_answers_business_question PASSED       [  3%]
+tests/test_analysis.py::test_sql_and_pandas_agree PASSED                 [  7%]
+tests/test_analysis.py::test_index_changes_query_plan PASSED             [ 10%]
+tests/test_analysis.py::test_all_named_queries_run PASSED                [ 14%]
+tests/test_etl.py::test_smart_title_fixes_inconsistent_titles PASSED     [ 17%]
+tests/test_etl.py::test_parse_mixed_dates PASSED                         [ 21%]
+tests/test_etl.py::test_transform_cleans_problems PASSED                 [ 25%]
+tests/test_etl.py::test_load_twice_creates_no_duplicates PASSED          [ 28%]
+tests/test_models.py::test_student_inherits_from_person PASSED           [ 32%]
+tests/test_models.py::test_instructor_inherits_from_person PASSED        [ 35%]
+tests/test_models.py::test_person_cannot_be_created_directly PASSED      [ 39%]
+tests/test_models.py::test_email_and_names_are_cleaned PASSED            [ 42%]
+tests/test_models.py::test_invalid_email_rejected[no-at-sign.com] PASSED [ 46%]
+tests/test_models.py::test_invalid_email_rejected[a@b] PASSED            [ 50%]
+tests/test_models.py::test_invalid_email_rejected[] PASSED               [ 53%]
+tests/test_models.py::test_invalid_email_rejected[a b@c.com] PASSED      [ 57%]
+tests/test_models.py::test_invalid_education_level_rejected PASSED       [ 60%]
+tests/test_models.py::test_instructor_rating_must_be_0_to_5 PASSED       [ 64%]
+tests/test_models.py::test_course_rejects_negative_price PASSED          [ 67%]
+tests/test_repository.py::test_add_and_get_student PASSED                [ 71%]
+tests/test_repository.py::test_update_student PASSED                     [ 75%]
+tests/test_repository.py::test_delete_student_cascades PASSED            [ 78%]
+tests/test_repository.py::test_duplicate_email_raises_and_rolls_back PASSED [ 82%]
+tests/test_repository.py::test_rollback_leaves_no_half_saved_person PASSED [ 85%]
+tests/test_repository.py::test_foreign_key_is_enforced PASSED            [ 89%]
+tests/test_repository.py::test_check_constraint_blocks_score_over_100 PASSED [ 92%]
+tests/test_repository.py::test_score_upsert_replaces_old_score PASSED    [ 96%]
+tests/test_repository.py::test_parameterised_search_is_safe PASSED       [100%]
+
+============================== 28 passed in 0.89s ==============================

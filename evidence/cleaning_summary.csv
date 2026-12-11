@@ -1,0 +1,25 @@
+rule_code,decision
+S1,Emails trimmed and lower-cased before any comparison.
+S2,Rows whose email has no valid user@domain.tld form are dropped.
+S3,"Duplicate emails: keep the earliest sign-up, drop the rest and point their enrollments to the kept student."
+S4,"Names title-cased; country codes upper-cased; codes not found in REST Countries set to NULL (learner kept, country unknown)."
+S5,Education level standardised to the four allowed values.
+C1,"Course titles/categories: spaces trimmed and collapsed, smart title case (SQL, AWS, AI... kept upper-case)."
+C2,Duplicate course codes: first row kept.
+D1,Dates in YYYY-MM-DD or DD/MM/YYYY are parsed to ISO dates; unparseable dates drop the row.
+E1,"Enrollment status trimmed and lower-cased; exact duplicate (student, course) rows dropped; progress clipped to 0-100."
+A1,Assessment type trimmed and lower-cased (pre/post).
+A2,"Scores above 100, below 0 or missing are DROPPED, not capped: capping would invent a value and bias the improvement figure."
+A3,Repeated test for the same enrollment and type: keep the latest.
+
+metric,rows
+invalid_emails_dropped,30
+unknown_country_set_null,25
+duplicate_students_dropped,120
+course_titles_fixed,76
+duplicate_courses_dropped,5
+duplicate_enrollments_dropped,150
+scores_above_100_dropped,80
+scores_below_0_dropped,20
+scores_missing_dropped,40
+repeated_tests_dropped,60

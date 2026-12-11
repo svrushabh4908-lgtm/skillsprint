@@ -1,0 +1,12 @@
+Query: SELECT status, COUNT(*) FROM enrollment WHERE course_id = ? GROUP BY status
+
+BEFORE index:
+  SCAN enrollment
+  USE TEMP B-TREE FOR GROUP BY
+  time for 600 lookups: 432.5 ms
+
+CREATE INDEX IF NOT EXISTS idx_enrollment_course_status ON enrollment (course_id, status);
+
+AFTER index:
+  SEARCH enrollment USING COVERING INDEX idx_enrollment_course_status (course_id=?)
+  time for 600 lookups: 9.4 ms

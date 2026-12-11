@@ -1,0 +1,15 @@
+flake8 report - SkillSprint
+
+== First run (before fixes) ==
+$ flake8 --statistics --count .
+./etl.py:320:80: E501 line too long (80 > 79 characters)
+./repository.py:193:80: E501 line too long (80 > 79 characters)
+2     E501 line too long (80 > 79 characters)
+2
+
+Fix: split the two long lines in etl.py and repository.py.
+
+== Final run ==
+$ flake8 --statistics --count .
+0
+(0 issues - exit code 0)

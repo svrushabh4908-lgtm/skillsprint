@@ -1,0 +1,29 @@
+
+Business question - top 10 instructors (SQL view):
+ instructor_id instructor_name  learners_assessed  avg_improvement  improvement_rank
+            31      Ekbal Garg                209            30.55                 1
+            23     Ekaraj Bath                315            25.03                 2
+            36      Veer Balay                325            24.87                 3
+            14   Nachiket Kale                180            24.31                 4
+            19    Caleb Sharaf                235            23.96                 5
+            11   Arunima Ahuja                414            23.94                 6
+             4    Harsh Chahal                405            23.88                 7
+            12  Nathaniel Sami                465            22.74                 8
+             3     Udant Dewan                350            22.08                 9
+            40      Simon Tata                363            21.97                10
+
+Cross-check SQL view vs Pandas: 40/40 instructors match
+
+Query: SELECT status, COUNT(*) FROM enrollment WHERE course_id = ? GROUP BY status
+
+BEFORE index:
+  SCAN enrollment
+  USE TEMP B-TREE FOR GROUP BY
+  time for 600 lookups: 432.5 ms
+
+CREATE INDEX IF NOT EXISTS idx_enrollment_course_status ON enrollment (course_id, status);
+
+AFTER index:
+  SEARCH enrollment USING COVERING INDEX idx_enrollment_course_status (course_id=?)
+  time for 600 lookups: 9.4 ms
+
